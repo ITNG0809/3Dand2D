@@ -6,7 +6,8 @@
   'use strict';
   const HOSTS = { cdn: 'https://cdn.jsdelivr.net/npm/', mirror: 'https://unpkg.com/', esm: 'https://esm.sh/' };
   // ver は必ず完全固定(1.2.3形式)。^ や latest は禁止(tests で検査)。
-  // esm:true は jsDelivr の +esm / esm.sh による変換配信(複数ファイルの依存を自動解決)。
+  // esm:true は変換配信(複数ファイルの依存を自動解決)。via:'esmsh' なら esm.sh が主、jsDelivr(+esm)が mirror。未指定は逆。
+  // CodeMirror は jsDelivr(+esm) だと lang-javascript が読み込めなかったため esm.sh を主にした(P0結果)。
   const LIBS = [
     { id: 'three', pkg: 'three', ver: '0.170.0', file: 'build/three.module.js' },
     { id: 'three/addons/loaders/GLTFLoader.js', pkg: 'three', ver: '0.170.0', file: 'examples/jsm/loaders/GLTFLoader.js' },
@@ -21,8 +22,8 @@
     { id: '@preact/signals', pkg: '@preact/signals', ver: '1.3.1', file: 'dist/signals.module.js' },
     { id: 'htm', pkg: 'htm', ver: '3.1.1', file: 'dist/htm.module.js' },
     { id: 'fflate', pkg: 'fflate', ver: '0.8.2', file: 'esm/browser.js' },
-    { id: 'codemirror', pkg: 'codemirror', ver: '6.0.1', esm: true },
-    { id: '@codemirror/lang-javascript', pkg: '@codemirror/lang-javascript', ver: '6.2.2', esm: true },
+    { id: 'codemirror', pkg: 'codemirror', ver: '6.0.1', esm: true, via: 'esmsh' },
+    { id: '@codemirror/lang-javascript', pkg: '@codemirror/lang-javascript', ver: '6.2.2', esm: true, via: 'esmsh' },
     { id: 'dockview-core', pkg: 'dockview-core', ver: '1.17.0', esm: true },
   ];
   const STYLES = [{ id: 'dockview.css', pkg: 'dockview-core', ver: '1.17.0', file: 'dist/styles/dockview.css' }];
@@ -37,7 +38,10 @@
   function urlOf(lib, mode) {
     if (mode === 'vendor') return './' + localName(urlOf(lib, 'cdn'));
     const at = lib.pkg + '@' + lib.ver;
-    if (lib.esm) return mode === 'mirror' ? HOSTS.esm + at : HOSTS.cdn + at + '/+esm';
+    if (lib.esm) {
+      const esmsh = HOSTS.esm + at, jsd = HOSTS.cdn + at + '/+esm';
+      return (lib.via === 'esmsh') === (mode !== 'mirror') ? esmsh : jsd;
+    }
     return (mode === 'mirror' ? HOSTS.mirror : HOSTS.cdn) + at + '/' + lib.file;
   }
   function modeFromSearch(search) {

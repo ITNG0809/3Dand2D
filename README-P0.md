@@ -2,8 +2,8 @@
 
 ## GitHubへの置き方
 このZIPの中身(フォルダなし)を、そのままリポジトリのルートへアップロードしてください。
-GitHub Pages を有効にし、`https://<ユーザー名>.github.io/<リポジトリ名>/p0-check.html` を開きます。
-ローカルで試す場合は `python3 -m http.server 8000` → `http://localhost:8000/p0-check.html`(`file://` では動きません)。
+GitHub Pages を有効にし、`https://<ユーザー名>.github.io/<リポジトリ名>/` を開きます。
+ローカルで試す場合は `python3 -m http.server 8000` → `http://localhost:8000/`(`file://` では動きません)。
 
 ## 読み込み方式(URL末尾のパラメータ)
 | 指定 | 内容 |
@@ -18,7 +18,7 @@ GitHub Pages を有効にし、`https://<ユーザー名>.github.io/<リポジ�
 その中身をリポジトリのルートへ置けば `?libs=vendor` で動きます。
 
 ## ファイル一覧(すべてルート直下)
-- `p0-check.html` 検証ページ / `p0-main.js` 実行UI / `p0-checks.js` 検証項目
+- `index.html` 検証ページ / `p0-main.js` 実行UI / `p0-checks.js` 検証項目
 - `lib-manifest.js` URL・バージョンの唯一の定義(変更はここだけ)
 - `lib-loader.js` 読み込み失敗の検知・診断・案内
 - `engine-console.js` Console / `safe-storage.js` 外部ライブラリ非依存の保存層

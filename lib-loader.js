@@ -17,7 +17,8 @@ export async function diagnose(spec) {
   } else {
     try {
       const r = await fetch(url, { cache: 'no-store' });
-      if (r.status === 404) { reason = 'CDN上にファイルがありません (HTTP 404)'; g.push('lib-manifest.js のバージョンまたはファイルパスが誤っている可能性があります。'); }
+      if (r.status === 404 && mode === 'vendor') { reason = 'vendorファイルが見つかりません (HTTP 404)'; g.push('通常(CDN)モードで開き「ライブラリ同梱ZIPを作成」を押してください。', 'ZIPを展開してできる vendor__*.js を、index.html と同じ場所(ルート直下)へアップロードしてください。'); }
+      else if (r.status === 404) { reason = 'CDN上にファイルがありません (HTTP 404)'; g.push('lib-manifest.js のバージョンまたはファイルパスが誤っている可能性があります。'); }
       else if (!r.ok) { reason = 'CDNがエラーを返しました (HTTP ' + r.status + ')'; g.push('時間をおいて再読み込みするか、?libs=mirror で別のCDNを試してください。'); }
       else { reason = 'ファイルは取得できましたが、モジュールとして読み込めませんでした'; g.push('依存ライブラリのバージョン不一致や、同じパッケージの二重読み込みの可能性があります。', 'ブラウザの開発者ツールのConsoleで詳細を確認してください。'); }
     } catch (_) {

@@ -20,8 +20,11 @@ t('CDN URL', () => assert.equal(L.urlOf(L.LIBS[0], 'cdn'), 'https://cdn.jsdelivr
 t('mirror / esm / vendor URL', () => {
   assert.equal(L.urlOf(L.LIBS[0], 'mirror'), 'https://unpkg.com/three@0.170.0/build/three.module.js');
   const cm = L.LIBS.find(l => l.id === 'codemirror');
-  assert.equal(L.urlOf(cm, 'cdn'), 'https://cdn.jsdelivr.net/npm/codemirror@6.0.1/+esm');
-  assert.equal(L.urlOf(cm, 'mirror'), 'https://esm.sh/codemirror@6.0.1');
+  assert.equal(L.urlOf(cm, 'cdn'), 'https://esm.sh/codemirror@6.0.1');
+  assert.equal(L.urlOf(cm, 'mirror'), 'https://cdn.jsdelivr.net/npm/codemirror@6.0.1/+esm');
+  const dv = L.LIBS.find(l => l.id === 'dockview-core');
+  assert.equal(L.urlOf(dv, 'cdn'), 'https://cdn.jsdelivr.net/npm/dockview-core@1.17.0/+esm');
+  assert.equal(L.urlOf(dv, 'mirror'), 'https://esm.sh/dockview-core@1.17.0');
   assert.equal(L.urlOf(L.LIBS[0], 'vendor'), './vendor__cdn.jsdelivr.net__npm__three@0.170.0__build__three.module.js');
 });
 t('importmap: vendor切替・障害シミュレーション', () => {

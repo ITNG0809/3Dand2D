@@ -46,12 +46,13 @@ $('#btn-zip').onclick = async () => {
   Con.info('ライブラリ同梱ZIPを作成中(数MBを取得します)…');
   try {
     const r = await buildLibsZip({
+      onWarn: m => Con.warn(m),
       onProgress: (i, n) => { btn.textContent = 'ZIP作成中 ' + i + '/' + n; },
     });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([r.zip], { type: 'application/zip' }));
     a.download = 'engine-libs-vendor.zip'; a.click();
-    Con.info('✔ ZIP作成完了: ' + r.files.size + 'ファイル / ' + (r.zip.length / 1048576).toFixed(1) + 'MB(SRIハッシュは vendor-SRI.json)');
+    Con.info('✔ ZIP作成完了: ' + r.files.size + 'ファイル / ' + (r.zip.length / 1048576).toFixed(1) + 'MB(SRIハッシュは vendor-SRI.json)' + (r.skipped.length ? ' / スキップした任意依存 ' + r.skipped.length + '件' : ''));
   } catch (e) {
     Con.error('✘ ZIP作成に失敗: ' + e.message, { guide: ['CDNに接続できる状態で再実行してください。', '失敗したURLは上のメッセージに表示されています。'] });
   } finally { btn.disabled = false; btn.textContent = 'ライブラリ同梱ZIPを作成(書き出し検証)'; }

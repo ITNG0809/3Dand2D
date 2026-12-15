@@ -48,5 +48,7 @@ t('rewriteModule: 相対/絶対パスは平坦名へ書換え、bareは維持', 
   assert.ok(out.includes("'./vendor__cdn.jsdelivr.net__npm__pkg@1.0.0__c.js'") && out.includes("import 'three'"), out);
   assert.ok(out.includes('"./vendor__cdn.jsdelivr.net__npm__x@1___esm.js"'), out);
   assert.equal(deps.length, 3);
+  const foreign = rewriteModule('import "https://example.com/x.js"; // from "https://docs.org/a"', from, () => { throw new Error('追跡してはいけない'); });
+  assert.ok(foreign.includes('https://example.com/x.js'));
 });
 console.log(n + ' tests passed');

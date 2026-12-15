@@ -8,6 +8,7 @@ export async function diagnose(spec) {
   const lib = findLib(spec);
   const mode = L().mode;
   if (!lib) return { reason: '未登録のライブラリ指定です (' + spec + ')', guide: ['lib-manifest.js に登録されているか確認してください。'] };
+  if (L().failIds && L().failIds.includes(spec)) return { reason: '障害シミュレーション(?fail=)により意図的に失敗させています', url: '', guide: ['これはテストです。URLの ?fail= を外して開き直すと通常に戻ります。'] };
   const url = L().urlOf(lib, mode);
   const g = [];
   let reason;

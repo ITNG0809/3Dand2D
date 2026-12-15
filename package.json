@@ -1,1 +1,1 @@
-{ "name": "browser-game-engine", "private": true, "type": "module", "scripts": { "test": "node tests/p0-logic.test.mjs" } }
+{ "name": "browser-game-engine", "private": true, "type": "module", "scripts": { "test": "node p0-logic.test.mjs && node dock-layout.test.mjs" } }

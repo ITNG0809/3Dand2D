@@ -1,5 +1,7 @@
 // P0: 各ライブラリの「読み込み」と「最小の実動作」を確認する。run(box) は結果の説明文字列を返し、失敗時は throw する。
-import { loadLib, loadStyle } from './lib-loader.js';
+import { loadLib } from './lib-loader.js';
+import { createDock } from './dock-ui.js';
+import { createLayout, split, tabs } from './dock-layout.js';
 import * as S from './safe-storage.js';
 import { collectLibraries } from './lib-bundler.js';
 
@@ -99,17 +101,15 @@ export const CHECKS = [
     return 'エディター生成OK(タブレットで日本語入力を手動確認してください)';
   } },
 
-  { id: 'dockview', title: 'dockview (ドッキングUI)', run: async box => {
-    await loadStyle('dockview.css');
-    const D = await loadLib('dockview-core');
-    const el = document.createElement('div');
-    el.className = 'dockview-theme-dark'; el.style.cssText = 'height:160px;width:100%';
-    box.append(el);
-    const api = D.createDockview(el, { createComponent: o => { const e = document.createElement('div'); e.style.padding = '8px'; e.textContent = o.name; return { element: e, init() {} }; } });
-    api.addPanel({ id: 'a', component: 'Hierarchy', title: 'Hierarchy' });
-    api.addPanel({ id: 'b', component: 'Scene', title: 'Scene', position: { referencePanel: 'a', direction: 'right' } });
-    api.addPanel({ id: 'c', component: 'Inspector', title: 'Inspector', position: { referencePanel: 'b', direction: 'right' } });
-    return 'パネル' + api.panels.length + '枚を生成。※タブのドラッグ移動を指/ペンで手動確認してください';
+  { id: 'dock', title: '自作ドッキングUI (タッチ対応・外部ライブラリなし)', run: async box => {
+    const el = document.createElement('div'); el.style.cssText = 'height:200px;width:100%'; box.append(el);
+    const mk = t => { const e = document.createElement('div'); e.style.padding = '8px'; e.textContent = t; return { title: t, element: e }; };
+    const dock = createDock(el, { panels: { a: mk('Hierarchy'), b: mk('Scene'), c: mk('Inspector') }, layout: createLayout(split('s1', 'row', [tabs('g1', ['a']), tabs('g2', ['b']), tabs('g3', ['c'])])) });
+    const cnt = () => el.querySelectorAll('.dk-group').length, n1 = cnt();
+    dock.move('c', 'g2', 'center'); const n2 = cnt();
+    dock.move('c', 'g1', 'bottom'); const n3 = cnt();
+    if (n1 !== 3 || n2 !== 2 || n3 !== 3) throw new Error('グループ数が想定外: ' + [n1, n2, n3].join('/'));
+    return '分割・統合OK。※タブのドラッグ移動は dock-demo.html で指/ペンによるタッチ操作を確認してください';
   } },
 
   { id: 'sandbox', title: 'ゲーム実行用 iframe サンドボックス', run: async () => {

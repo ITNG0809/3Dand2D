@@ -23,8 +23,9 @@ GitHub Pages を有効にし、`https://<ユーザー名>.github.io/<リポジ�
 - `lib-loader.js` 読み込み失敗の検知・診断・案内
 - `engine-console.js` Console / `safe-storage.js` 外部ライブラリ非依存の保存層
 - `lib-bundler.js` 書き出し用ライブラリ同梱
-- `p0-logic.test.mjs` ネットワーク不要のテスト(`node p0-logic.test.mjs`)
+- `dock-layout.js`(レイアウト操作の純粋ロジック) / `dock-ui.js`(タッチ対応ドッキングUI) / `dock-demo.html`(タブレット確認用デモ)
+- `p0-logic.test.mjs` / `dock-layout.test.mjs` ネットワーク不要のテスト(`node` で実行)
 - `package.json`
 
 ## 確認していただきたいこと
-全項目を実行し、各行の「成功/失敗」と、失敗があればConsoleの赤い行を共有してください。タブレットでの dockview のタブ移動と CodeMirror の日本語入力は手動確認が必要です。
+全項目を実行し、各行の「成功/失敗」と、失敗があればConsoleの赤い行を共有してください。タブレットでは `dock-demo.html` のタブ移動と、CodeMirror の日本語入力を手動確認してください。

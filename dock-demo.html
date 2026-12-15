@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ドッキングUI デモ | ゲームエンジン</title>
+<style>
+html,body{margin:0;height:100%;background:#14161a;color:#e6e8ec;font:14px/1.5 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+#bar{height:52px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid #2c313a;overflow-x:auto}
+#bar button,#bar a{min-height:40px;padding:0 14px;border:1px solid #2c313a;border-radius:6px;background:#1c1f25;color:#e6e8ec;font:inherit;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+#bar span{color:#9aa3b2;font-size:12px}
+#dock{height:calc(100% - 53px)}
+p{margin:6px 0;color:#9aa3b2}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="reset">レイアウトを初期化</button>
+  <a href="index.html">← P0検証へ</a>
+  <span>タブを指/ペンでドラッグ → 青い枠が出た所へドロップ。ドラッグできない時は各グループ右上の「⋮」から移動。境界線もドラッグで広さを変更できます(自動保存)。</span>
+</div>
+<div id="dock"></div>
+<script type="module">
+import { createDock } from './dock-ui.js';
+import { createLayout, split, tabs, isValidLayout } from './dock-layout.js';
+import * as S from './safe-storage.js';
+const mk = (title, text) => { const e = document.createElement('div'); e.style.padding = '12px'; e.innerHTML = '<strong>' + title + '</strong><p>' + text + '</p>'; return { title, element: e }; };
+const panels = {
+  hier: mk('Hierarchy', 'シーンのオブジェクト階層(ダミー)'), project: mk('Project', 'アセット一覧(ダミー)'),
+  scene: mk('Scene', '3Dビューが入る場所(ダミー)'), game: mk('Game', 'ゲーム画面が入る場所(ダミー)'),
+  console: mk('Console', 'ログが入る場所(ダミー)'), inspector: mk('Inspector', '選択中オブジェクトの設定(ダミー)'),
+};
+const def = () => createLayout(split('s1', 'row', [
+  tabs('g1', ['hier', 'project']),
+  split('s2', 'col', [tabs('g2', ['scene', 'game']), tabs('g3', ['console'])], [0.72, 0.28]),
+  tabs('g4', ['inspector']),
+], [0.2, 0.6, 0.2]));
+let layout = def();
+try { const saved = await S.get('dock-layout'); if (isValidLayout(saved, Object.keys(panels))) layout = saved; } catch (_) {}
+const dock = createDock(document.getElementById('dock'), {
+  panels, layout, onChange: l => { S.put('dock-layout', l, { force: true }).catch(() => {}); },
+});
+document.getElementById('reset').onclick = () => { dock.setLayout(def()); S.put('dock-layout', def(), { force: true }).catch(() => {}); };
+</script>
+</body>
+</html>

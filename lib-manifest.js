@@ -24,9 +24,8 @@
     { id: 'fflate', pkg: 'fflate', ver: '0.8.2', file: 'esm/browser.js' },
     { id: 'codemirror', pkg: 'codemirror', ver: '6.0.1', esm: true, via: 'esmsh' },
     { id: '@codemirror/lang-javascript', pkg: '@codemirror/lang-javascript', ver: '6.2.2', esm: true, via: 'esmsh' },
-    { id: 'dockview-core', pkg: 'dockview-core', ver: '1.17.0', esm: true },
   ];
-  const STYLES = [{ id: 'dockview.css', pkg: 'dockview-core', ver: '1.17.0', file: 'dist/styles/dockview.css' }];
+  const STYLES = []; // 外部CSSは現在なし(ドッキングUIは自前実装のため dockview は不採用)
 
   // フォルダを使わないため、URLを平坦なファイル名に変換する(例: vendor__cdn.jsdelivr.net__npm__three@0.170.0__build__three.module.js)
   function localName(url) {

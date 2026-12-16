@@ -1,0 +1,52 @@
+// 日本語UI文字列。キーが無い場合はキーをそのまま表示する(欠落に気づけるようにするため)。
+export const ja = {
+  'menu.file': 'ファイル', 'menu.edit': '編集', 'menu.view': '表示', 'menu.help': 'ヘルプ',
+  'act.file.resetLayout': 'レイアウトを初期化', 'act.file.p0': 'ライブラリ検証ページ(P0)を開く',
+  'act.edit.undo': '元に戻す', 'act.edit.redo': 'やり直し', 'act.edit.add': 'オブジェクトを追加', 'act.edit.delete': '選択を削除',
+  'act.view.mode3d': '3Dモード', 'act.view.mode2d': '2Dモード',
+  'act.play.toggle': '再生 / 停止', 'act.play.step': '1フレーム進める',
+  'act.help.shortcuts': 'ショートカット一覧', 'act.help.about': 'このエディターについて',
+  'act.tool.move': '移動', 'act.tool.rotate': '回転', 'act.tool.scale': '拡大縮小', 'act.tool.select': '選択', 'act.tool.place': '配置', 'act.tool.erase': '消去',
+  'short.mode3d': '3D', 'short.mode2d': '2D', 'short.undo': '↶ 戻す', 'short.redo': '↷ やり直し', 'short.play': '▶ 再生', 'short.stop': '■ 停止', 'short.step': '⏭ コマ送り',
+  'panel.3d.outliner': 'ヒエラルキー', 'panel.3d.project': 'プロジェクト', 'panel.3d.view': 'シーン', 'panel.3d.game': 'ゲーム', 'panel.3d.inspector': 'インスペクター', 'panel.3d.console': 'コンソール',
+  'panel.2d.outliner': 'インスタンス', 'panel.2d.project': 'アセット', 'panel.2d.view': 'ルーム', 'panel.2d.game': 'ゲーム', 'panel.2d.inspector': 'プロパティ', 'panel.2d.console': '出力',
+  'mode.3d': '3Dモード', 'mode.2d': '2Dモード',
+  'viewport.3d': '3Dシーンビュー(P3で実装予定)', 'viewport.2d': 'ルームエディター(P7で実装予定)', 'viewport.game': 'ゲーム画面',
+  'viewport.tool': 'ツール: {tool}',
+  
+  'outliner.empty': 'オブジェクトがありません。「＋追加」で作成できます。(P3で本物の3Dオブジェクトになります)',
+  'inspector.none': 'オブジェクトを選択してください。', 'inspector.name': '名前', 'inspector.id': 'ID', 'inspector.multi': '{n}個のオブジェクトを選択中',
+  'btn.add': '＋追加', 'btn.delete': '削除', 'console.clear': 'クリア',
+  'cmd.add': '「{name}」を追加', 'cmd.remove': '「{name}」を削除', 'cmd.removeMany': '{n}個のオブジェクトを削除', 'cmd.rename': '名前を「{name}」に変更',
+  'obj.name': 'オブジェクト {n}',
+  'log.start': 'エディターを起動しました(P1: 共通基盤・エディターシェル)',
+  'log.undo': '元に戻す', 'log.redo': 'やり直し', 'log.exec': '実行', 'log.play': '再生を開始しました', 'log.stop': '再生を停止しました', 'log.step': 'コマ送り',
+  'log.layoutReset': 'レイアウトを初期化しました', 'log.mode': '{mode}に切り替えました',
+  'status.selected': '選択: {n}', 'status.last': '直前の操作: {label}',
+  'modal.close': '閉じる', 'modal.shortcuts': 'ショートカット一覧', 'modal.about': 'このエディターについて',
+  'about.body': '2D・3D統合型ブラウザゲームエンジン / 現在 P2(プロジェクト・アセット・保存基盤)。\nプロジェクトの保存・アセット管理・ゲーム実行ループの土台です。3D/2D編集機能は今後のPhaseで実装します。',
+  'disabled.hint': '(未実装)',
+  'act.file.new': 'プロジェクトを新規作成…', 'act.file.open': '開く…', 'act.file.save': '保存', 'act.file.rename': 'プロジェクト名を変更…',
+  'act.file.importAssets': 'アセットをインポート…', 'act.file.exportZip': 'ZIPで書き出し(バックアップ)', 'act.file.importZip': 'ZIPから読み込み…', 'act.file.restoreBackup': '1つ前の保存状態に戻す',
+  'act.edit.addScene': 'シーン / ルームを追加', 'act.play.pause': '一時停止', 'short.pause': '⏸ 一時停止',
+  'btn.addScene3d': '＋シーン', 'btn.addScene2d': '＋ルーム',
+  'assets.import': '＋インポート', 'assets.delete': '削除', 'assets.empty': 'アセットがありません。「＋インポート」か、ファイルのドラッグ&ドロップで追加できます。',
+  'assets.usage': '使用量 {used} / 上限の目安 {quota}', 'assets.noPreview': 'プレビューできない形式です', 'assets.missing': 'アセットの実体が見つかりません',
+  'kind.image': '画像', 'kind.audio': '音声', 'kind.model': '3Dモデル', 'kind.font': 'フォント', 'kind.data': 'データ', 'kind.other': 'その他',
+  'dlg.newProject': '新規プロジェクト', 'dlg.name': 'プロジェクト名', 'dlg.ok': 'OK', 'dlg.cancel': 'キャンセル', 'dlg.confirm': '確認', 'dlg.rename': 'プロジェクト名の変更',
+  'dlg.open': 'プロジェクトを開く', 'dlg.openBtn': '開く', 'dlg.deleteBtn': '削除', 'dlg.noProjects': '保存されたプロジェクトはありません', 'dlg.current': '(開いています)', 'dlg.counts': 'シーン/ルーム {s} ・ アセット {a}',
+  'dlg.confirmDelete': '「{name}」を削除します。プロジェクトとアセットが完全に消え、元に戻せません。よろしいですか?', 'dlg.confirmDeleteAsset': 'アセット「{name}」を削除します。よろしいですか?',
+  'dlg.confirmRestore': '直前のバックアップ({date})の状態に戻します。現在の状態は新しいバックアップとして残ります。よろしいですか?',
+  'save.saved': '保存済み', 'save.dirty': '未保存', 'save.saving': '保存中…', 'save.error': '保存失敗', 'save.none': '保存不可',
+  'cmd.addScene': '「{name}」を追加',
+  'log.projectOpened': 'プロジェクト「{name}」を開きました', 'log.projectNew': '新しいプロジェクト「{name}」を作成しました', 'log.saved': '保存しました', 'log.assetsImported': 'アセットを{n}件インポートしました',
+  'log.exported': 'ZIPを書き出しました({n}ファイル)', 'log.imported': 'ZIPからプロジェクト「{name}」を読み込みました', 'log.noBackup': 'バックアップがまだありません(一定時間ごとに自動で作られます)',
+  'log.restored': 'バックアップから復元しました', 'log.gamePrefix': 'ゲーム', 'log.gameReady': 'ゲームランタイムが起動しました', 'log.playStopMode': 'モードを切り替えたため再生を停止しました',
+  'log.persist': 'ブラウザにデータの永続保存が許可されました(自動削除されにくくなります)',
+  'status.stats': '実行: {fps}fps / frame {frame}', 'player.idle': '▶ 再生でゲームを実行します(P2は実行ループの動作確認用。3D/2Dの本描画は後続Phaseで実装)',
+};
+export function t(key, params) {
+  let s = Object.prototype.hasOwnProperty.call(ja, key) ? ja[key] : key;
+  if (params) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in params ? params[k] : m));
+  return s;
+}

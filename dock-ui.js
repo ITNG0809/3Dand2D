@@ -126,5 +126,5 @@ export function createDock(root, { panels, layout, onChange = () => {} }) {
   }
 
   render();
-  return { render, getLayout: () => L, setLayout: l => { L = l; render(); }, move: (pid, gid, zone) => commit(movePanel(L, pid, gid, zone)), destroy: () => { closePop(); root.replaceChildren(); } };
+  return { render, getLayout: () => L, setLayout: l => { L = l; render(); }, activate: pid => { const g = findGroup(L, pid); if (g && g.active !== pid) commit(setActive(L, pid)); }, move: (pid, gid, zone) => commit(movePanel(L, pid, gid, zone)), destroy: () => { closePop(); root.replaceChildren(); } };
 }
